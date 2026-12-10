@@ -169,7 +169,7 @@
       font-size: 0.96rem;
     }
 
-    /* Hero Section */
+    /* Home / Hero Section */
     .hero-wrapper {
       background: linear-gradient(115deg, #f3f7f9 0%, #e7f0f4 55%, #d6e6ed 100%);
       position: relative;
@@ -189,6 +189,16 @@
     .hero-left {
       padding: 4.5rem 2rem 5.5rem 2rem;
       z-index: 3;
+    }
+
+    .home-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
     }
 
     .hero-left h1 {
@@ -214,6 +224,13 @@
       letter-spacing: 0.02em;
     }
 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
     .btn-hero {
       background: var(--navy);
       color: var(--white);
@@ -230,6 +247,24 @@
     }
 
     .btn-hero:hover { background: var(--teal); transform: translateY(-2px); }
+
+    .btn-hero-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 0.8rem 1.65rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background: var(--sand);
+    }
 
     .hero-right {
       position: relative;
@@ -949,7 +984,7 @@
   <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="#home" class="brand">
         <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M8 8L22 24L8 40H16L26 28.5L36 40H44L30 24L44 8H36L26 19.5L16 8H8Z" fill="#142f44"/>
           <path d="M27 19.5L37 8H44L31 23L27 19.5Z" fill="#19858b"/>
@@ -964,7 +999,8 @@
       <div class="desktop-nav">
         <nav>
           <ul>
-            <li><a href="#services">Services</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Our Services</a></li>
             <li><a href="#about">About &amp; Founder</a></li>
             <li><a href="#approach">Our Approach</a></li>
             <li><a href="#purpose">Purpose &amp; Values</a></li>
@@ -984,7 +1020,8 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <ul>
-        <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+        <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+        <li><a href="#services" onclick="closeMobileMenu()">Our Services</a></li>
         <li><a href="#about" onclick="closeMobileMenu()">About &amp; Founder</a></li>
         <li><a href="#approach" onclick="closeMobileMenu()">Our Approach</a></li>
         <li><a href="#purpose" onclick="closeMobileMenu()">Purpose &amp; Values</a></li>
@@ -993,13 +1030,17 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <div class="hero-wrapper">
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero-wrapper" aria-label="Home">
     <div class="hero-grid">
       <div class="hero-left">
+        <span class="home-kicker">Home &bull; Xserve Solutions (Pty) Ltd</span>
         <h1>Advancing <span>Quality. Together.</span></h1>
         <p class="hero-subtitle">Pharma &nbsp;|&nbsp; Training &nbsp;|&nbsp; Consulting</p>
-        <a href="#services" class="btn-hero">Explore Our Services &rarr;</a>
+        <div class="hero-actions">
+          <a href="#services" class="btn-hero">Explore Our Services &rarr;</a>
+          <a href="#contact" class="btn-hero-secondary">Book a Consultation</a>
+        </div>
       </div>
 
       <div class="hero-right">
@@ -1025,7 +1066,7 @@
       <path d="M0,45 C360,15 720,65 1440,10 L1440,70 L0,70 Z" fill="#19858b"/>
       <path d="M0,55 C480,25 960,72 1440,22 L1440,70 L0,70 Z" fill="#142f44"/>
     </svg>
-  </div>
+  </section>
 
   <!-- 4 Floating Pillars -->
   <div class="pillars-strip">
