@@ -32,6 +32,14 @@
 
     h1, h2 { font-family: 'Playfair Display', Georgia, serif; }
 
+    /* Single-page view control */
+    .page-view {
+      display: none;
+    }
+    .page-view.active-page {
+      display: block;
+    }
+
     /* Header & Navigation */
     header {
       background: var(--white);
@@ -98,7 +106,8 @@
       transition: 0.2s;
     }
 
-    .desktop-nav a:hover {
+    .desktop-nav a:hover,
+    .desktop-nav a.active-link {
       color: var(--teal);
       border-bottom-color: var(--teal);
     }
@@ -117,7 +126,8 @@
       transition: 0.2s;
     }
 
-    .btn-nav:hover { background: var(--teal); }
+    .btn-nav:hover,
+    .btn-nav.active-link { background: var(--teal); }
 
     .hamburger-btn {
       display: none;
@@ -352,8 +362,8 @@
     /* 4 Floating Pillars */
     .pillars-strip {
       max-width: 1180px;
-      margin: -2.4rem auto 0 auto;
-      padding: 0 2rem;
+      margin: 2rem auto 0 auto;
+      padding: 0 2rem 3.5rem 2rem;
       position: relative;
       z-index: 10;
     }
@@ -702,7 +712,6 @@
     .services-section {
       background: var(--white);
       padding: 5.5rem 2rem;
-      border-top: 1px solid var(--border);
     }
 
     .section-title-center {
@@ -770,7 +779,6 @@
     .contact-section {
       background: var(--cream);
       padding: 5.5rem 2rem 3.5rem 2rem;
-      border-top: 1px solid var(--border);
     }
 
     .contact-header {
@@ -923,6 +931,7 @@
       background: var(--cream);
       padding: 2.25rem 2rem 2.75rem 2rem;
       text-align: center;
+      border-top: 1px solid var(--border);
     }
 
     .footer-inner {
@@ -957,7 +966,7 @@
       .hero-swoosh { display: none; }
       .hero-visual-card { padding: 1.65rem; border-radius: 20px; }
       .hero-visual-card h3 { font-size: 1.3rem; }
-      .pillars-strip { margin-top: -1.5rem; padding: 0 1.25rem; }
+      .pillars-strip { margin-top: 1rem; padding: 0 1.25rem 2.5rem 1.25rem; }
       .pillars-grid { grid-template-columns: 1fr; gap: 0.85rem; }
       .why-section, .about-values-section, .services-section, .contact-section { padding: 3.5rem 1.25rem; }
       .why-grid, .about-values-grid, .services-3col { grid-template-columns: 1fr; gap: 2.25rem; }
@@ -984,7 +993,7 @@
   <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand">
+      <a href="#home" class="brand" data-page="home" onclick="showPage('home', event)">
         <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M8 8L22 24L8 40H16L26 28.5L36 40H44L30 24L44 8H36L26 19.5L16 8H8Z" fill="#142f44"/>
           <path d="M27 19.5L37 8H44L31 23L27 19.5Z" fill="#19858b"/>
@@ -999,14 +1008,14 @@
       <div class="desktop-nav">
         <nav>
           <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Our Services</a></li>
-            <li><a href="#about">About &amp; Founder</a></li>
-            <li><a href="#approach">Our Approach</a></li>
-            <li><a href="#purpose">Purpose &amp; Values</a></li>
+            <li><a href="#home" data-page="home" class="active-link" onclick="showPage('home', event)">Home</a></li>
+            <li><a href="#services" data-page="services" onclick="showPage('services', event)">Our Services</a></li>
+            <li><a href="#about" data-page="about" onclick="showPage('about', event)">About &amp; Founder</a></li>
+            <li><a href="#approach" data-page="approach" onclick="showPage('approach', event)">Our Approach</a></li>
+            <li><a href="#purpose" data-page="purpose" onclick="showPage('purpose', event)">Purpose &amp; Values</a></li>
           </ul>
         </nav>
-        <a href="#contact" class="btn-nav">Contact Us</a>
+        <a href="#contact" data-page="contact" class="btn-nav" onclick="showPage('contact', event)">Contact Us</a>
       </div>
 
       <button type="button" class="hamburger-btn" aria-label="Open menu" onclick="toggleMobileMenu()">
@@ -1020,162 +1029,83 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <ul>
-        <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
-        <li><a href="#services" onclick="closeMobileMenu()">Our Services</a></li>
-        <li><a href="#about" onclick="closeMobileMenu()">About &amp; Founder</a></li>
-        <li><a href="#approach" onclick="closeMobileMenu()">Our Approach</a></li>
-        <li><a href="#purpose" onclick="closeMobileMenu()">Purpose &amp; Values</a></li>
+        <li><a href="#home" data-page="home" onclick="showPage('home', event); closeMobileMenu();">Home</a></li>
+        <li><a href="#services" data-page="services" onclick="showPage('services', event); closeMobileMenu();">Our Services</a></li>
+        <li><a href="#about" data-page="about" onclick="showPage('about', event); closeMobileMenu();">About &amp; Founder</a></li>
+        <li><a href="#approach" data-page="approach" onclick="showPage('approach', event); closeMobileMenu();">Our Approach</a></li>
+        <li><a href="#purpose" data-page="purpose" onclick="showPage('purpose', event); closeMobileMenu();">Purpose &amp; Values</a></li>
       </ul>
-      <a href="#contact" class="btn-mobile-contact" onclick="closeMobileMenu()">Contact Us</a>
+      <a href="#contact" data-page="contact" class="btn-mobile-contact" onclick="showPage('contact', event); closeMobileMenu();">Contact Us</a>
     </div>
   </header>
 
-  <!-- Home / Hero Section -->
-  <section id="home" class="hero-wrapper" aria-label="Home">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <span class="home-kicker">Home &bull; Xserve Solutions (Pty) Ltd</span>
-        <h1>Advancing <span>Quality. Together.</span></h1>
-        <p class="hero-subtitle">Pharma &nbsp;|&nbsp; Training &nbsp;|&nbsp; Consulting</p>
-        <div class="hero-actions">
-          <a href="#services" class="btn-hero">Explore Our Services &rarr;</a>
-          <a href="#contact" class="btn-hero-secondary">Book a Consultation</a>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <svg class="hero-swoosh" viewBox="0 0 120 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M120 0 C45 130, 15 340, 65 520 L25 520 C-15 340, 15 130, 95 0 Z" fill="#1d6f77"/>
-        </svg>
-
-        <div class="hero-visual-card">
-          <span class="hero-visual-badge">South Africa &bull; Pan-African Reach</span>
-          <h3>End-to-End Life Sciences Quality &amp; Regulatory Excellence</h3>
-          <p style="font-size: 0.92rem; color: #d5e5ec;">Supporting pharmaceutical, medical device, and complementary medicine organisations across the full product lifecycle.</p>
-          <ul class="hero-visual-list">
-            <li><span class="hero-dot"></span>Quality Assurance (QA) &amp; Inspection Readiness</li>
-            <li><span class="hero-dot"></span>SAHPRA &amp; Regional Regulatory Submissions</li>
-            <li><span class="hero-dot"></span>Pharmacovigilance &amp; Product Safety Systems</li>
-            <li><span class="hero-dot"></span>Corporate Training &amp; Graduate Coaching</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <svg class="wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,45 C360,15 720,65 1440,10 L1440,70 L0,70 Z" fill="#19858b"/>
-      <path d="M0,55 C480,25 960,72 1440,22 L1440,70 L0,70 Z" fill="#142f44"/>
-    </svg>
-  </section>
-
-  <!-- 4 Floating Pillars -->
-  <div class="pillars-strip">
-    <div class="pillars-grid">
-      <a href="#about" class="pillar-card" onclick="openFounderModal(); return false;">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        <div class="pillar-divider"></div>
-        <span class="pillar-label">Training</span>
-      </a>
-      <a href="#approach" class="pillar-card">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <div class="pillar-divider"></div>
-        <span class="pillar-label">Consulting</span>
-      </a>
-      <a href="#services" class="pillar-card">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-        <div class="pillar-divider"></div>
-        <span class="pillar-label">Pharma Solutions</span>
-      </a>
-      <a href="#contact" class="pillar-card">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 17a1 1 0 0 1 2 0c0 .5-.34 3-.5 4.5a.5.5 0 0 1-1 0c-.16-1.5-.5-4-.5-4.5Z"/><path d="M18 11a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3Z"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
-        <div class="pillar-divider"></div>
-        <span class="pillar-label">Partnerships</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- Our Approach / Why Xserve -->
-  <section id="approach" class="why-section">
-    <div class="container">
-      <div class="why-grid">
-        <div>
-          <span class="eyebrow">Our Approach</span>
-          <h2 class="why-heading">Why <span>Xserve?</span></h2>
-          <p class="why-sub">Responsive global remote consulting from South Africa paired with dedicated on-site corporate support in Cape Town and across South Africa.</p>
-          <a href="#services" class="btn-teal">Explore Services &rarr;</a>
-        </div>
-        <div class="pills-stack">
-          <div class="feature-pill"><div class="pill-badge">&#9670;</div><div class="pill-sep"></div><span class="pill-text">Integrated Technical Expertise</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9679;</div><div class="pill-sep"></div><span class="pill-text">Global Standards. African Market Insight.</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9632;</div><div class="pill-sep"></div><span class="pill-text">Principal-Led Engagement</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9650;</div><div class="pill-sep"></div><span class="pill-text">Practical, Implementation-Focused Solutions</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9654;</div><div class="pill-sep"></div><span class="pill-text">Flexible Consulting Model</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bold Statement Banner -->
-  <section class="statement-banner">
-    <div class="statement-inner">
-      <h2>
-        <span class="statement-line"></span>Advancing Quality.<br />
-        Enabling Compliance.<br />
-        Strengthening<br />
-        Healthcare.<span class="statement-line"></span>
-      </h2>
-    </div>
-  </section>
-
-  <!-- About & Founder + Purpose & Values -->
-  <section id="about" class="about-values-section">
-    <div class="container">
-      <div class="about-values-grid">
-        <div class="about-left">
-          <span class="eyebrow">About &amp; Founder</span>
-          <h2>Your Partner in Life Sciences Excellence</h2>
-          <p>Founded in South Africa, Xserve Solutions (Pty) Ltd is a specialist life sciences consultancy focused on Quality Assurance, Regulatory Affairs and Pharmacovigilance. We support pharmaceutical, medical device and complementary medicine organisations through targeted consulting engagements and integrated cross-functional support. Our approach combines technical expertise, regulatory insight and practical implementation to help organisations navigate complex compliance requirements while strengthening operational effectiveness.</p>
-
-          <!-- Clickable Founder Trigger Card -->
-          <div class="founder-trigger-card">
-            <div class="founder-trigger-left">
-              <img
-                src="https://images.pexels.com/photos/29852895/pexels-photo-29852895.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Vuyo Mayekiso — Founder &amp; Principal Consultant"
-                class="founder-avatar"
-              />
-              <div class="founder-trigger-info">
-                <h3>Vuyo Mayekiso</h3>
-                <span>Founder &amp; Principal Consultant &bull; Analytical Chemist</span>
-              </div>
-            </div>
-            <button type="button" class="btn-teal" onclick="openFounderModal()">About the Founder &rarr;</button>
-          </div>
-
-          <div id="purpose">
-            <div class="mv-card outlined">
-              <h3>Our Mission</h3>
-              <p>To strengthen quality, regulatory and product safety excellence across the life sciences sector by delivering practical, integrated expertise that enables organisations to operate compliantly and bring safe, quality-assured health products to market.</p>
-            </div>
-            <div class="mv-card">
-              <h3>Our Vision</h3>
-              <p>To become a trusted life sciences consulting partner across Africa, advancing regulatory excellence, strengthening healthcare systems and supporting access to safe and quality-assured health products.</p>
-            </div>
+  <!-- HOME PAGE -->
+  <section id="home" class="page-view active-page" aria-label="Home">
+    <div class="hero-wrapper">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="home-kicker">Home &bull; Xserve Solutions (Pty) Ltd</span>
+          <h1>Advancing <span>Quality. Together.</span></h1>
+          <p class="hero-subtitle">Pharma &nbsp;|&nbsp; Training &nbsp;|&nbsp; Consulting</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn-hero" onclick="showPage('services', event)">Explore Our Services &rarr;</a>
+            <a href="#contact" class="btn-hero-secondary" onclick="showPage('contact', event)">Book a Consultation</a>
           </div>
         </div>
 
-        <div class="values-2x2">
-          <div class="value-tile navy"><h3>Integrity &amp;<br />Objectivity</h3><p>Providing independent, ethical and evidence-based professional advice.</p></div>
-          <div class="value-tile teal"><h3>Excellence</h3><p>Maintaining high standards of technical expertise, accuracy and professional delivery.</p></div>
-          <div class="value-tile teal"><h3>Reliability &amp;<br />Accountability</h3><p>Taking ownership of commitments, recommendations and deliverables.</p></div>
-          <div class="value-tile navy"><h3>Trust &amp;<br />Confidentiality</h3><p>Safeguarding client information, intellectual property and commercial interests.</p></div>
+        <div class="hero-right">
+          <svg class="hero-swoosh" viewBox="0 0 120 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M120 0 C45 130, 15 340, 65 520 L25 520 C-15 340, 15 130, 95 0 Z" fill="#1d6f77"/>
+          </svg>
+
+          <div class="hero-visual-card">
+            <span class="hero-visual-badge">South Africa &bull; Pan-African Reach</span>
+            <h3>End-to-End Life Sciences Quality &amp; Regulatory Excellence</h3>
+            <p style="font-size: 0.92rem; color: #d5e5ec;">Supporting pharmaceutical, medical device, and complementary medicine organisations across the full product lifecycle.</p>
+            <ul class="hero-visual-list">
+              <li><span class="hero-dot"></span>Quality Assurance (QA) &amp; Inspection Readiness</li>
+              <li><span class="hero-dot"></span>SAHPRA &amp; Regional Regulatory Submissions</li>
+              <li><span class="hero-dot"></span>Pharmacovigilance &amp; Product Safety Systems</li>
+              <li><span class="hero-dot"></span>Corporate Training &amp; Graduate Coaching</li>
+            </ul>
+          </div>
         </div>
+      </div>
+
+      <svg class="wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,45 C360,15 720,65 1440,10 L1440,70 L0,70 Z" fill="#19858b"/>
+        <path d="M0,55 C480,25 960,72 1440,22 L1440,70 L0,70 Z" fill="#142f44"/>
+      </svg>
+    </div>
+
+    <div class="pillars-strip">
+      <div class="pillars-grid">
+        <a href="#about" class="pillar-card" onclick="showPage('about', event); openFounderModal();">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <div class="pillar-divider"></div>
+          <span class="pillar-label">Training</span>
+        </a>
+        <a href="#approach" class="pillar-card" onclick="showPage('approach', event)">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="pillar-divider"></div>
+          <span class="pillar-label">Consulting</span>
+        </a>
+        <a href="#services" class="pillar-card" onclick="showPage('services', event)">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <div class="pillar-divider"></div>
+          <span class="pillar-label">Pharma Solutions</span>
+        </a>
+        <a href="#contact" class="pillar-card" onclick="showPage('contact', event)">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 17a1 1 0 0 1 2 0c0 .5-.34 3-.5 4.5a.5.5 0 0 1-1 0c-.16-1.5-.5-4-.5-4.5Z"/><path d="M18 11a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3Z"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+          <div class="pillar-divider"></div>
+          <span class="pillar-label">Partnerships</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Core Services -->
-  <section id="services" class="services-section">
+  <!-- OUR SERVICES PAGE -->
+  <section id="services" class="page-view services-section" aria-label="Our Services">
     <div class="container">
       <div class="section-title-center">
         <span class="eyebrow">What We Deliver</span>
@@ -1223,13 +1153,98 @@
           <h4>Cross-Functional / Launch Excellence</h4>
           <p><strong>Product Launch Project Management:</strong> Managing end-to-end quality and regulatory launch plans, milestone tracking, packaging readiness, and stakeholder coordination from regulatory approval to market launch.</p>
         </div>
-        <a href="#contact" class="btn-teal">Discuss a Project &rarr;</a>
+        <a href="#contact" class="btn-teal" onclick="showPage('contact', event)">Discuss a Project &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section">
+  <!-- ABOUT & FOUNDER PAGE -->
+  <section id="about" class="page-view about-values-section" aria-label="About and Founder">
+    <div class="container">
+      <div class="about-left">
+        <span class="eyebrow">About &amp; Founder</span>
+        <h2>Your Partner in Life Sciences Excellence</h2>
+        <p>Founded in South Africa, Xserve Solutions (Pty) Ltd is a specialist life sciences consultancy focused on Quality Assurance, Regulatory Affairs and Pharmacovigilance. We support pharmaceutical, medical device and complementary medicine organisations through targeted consulting engagements and integrated cross-functional support. Our approach combines technical expertise, regulatory insight and practical implementation to help organisations navigate complex compliance requirements while strengthening operational effectiveness.</p>
+
+        <!-- Clickable Founder Trigger Card -->
+        <div class="founder-trigger-card">
+          <div class="founder-trigger-left">
+            <img
+              src="https://images.pexels.com/photos/29852895/pexels-photo-29852895.jpeg?auto=compress&cs=tinysrgb&w=600"
+              alt="Vuyo Mayekiso — Founder &amp; Principal Consultant"
+              class="founder-avatar"
+            />
+            <div class="founder-trigger-info">
+              <h3>Vuyo Mayekiso</h3>
+              <span>Founder &amp; Principal Consultant &bull; Analytical Chemist</span>
+            </div>
+          </div>
+          <button type="button" class="btn-teal" onclick="openFounderModal()">About the Founder &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR APPROACH PAGE -->
+  <section id="approach" class="page-view why-section" aria-label="Our Approach">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <span class="eyebrow">Our Approach</span>
+          <h2 class="why-heading">Why <span>Xserve?</span></h2>
+          <p class="why-sub">Responsive global remote consulting from South Africa paired with dedicated on-site corporate support in Cape Town and across South Africa.</p>
+          <a href="#services" class="btn-teal" onclick="showPage('services', event)">Explore Services &rarr;</a>
+        </div>
+        <div class="pills-stack">
+          <div class="feature-pill"><div class="pill-badge">&#9670;</div><div class="pill-sep"></div><span class="pill-text">Integrated Technical Expertise</span></div>
+          <div class="feature-pill"><div class="pill-badge">&#9679;</div><div class="pill-sep"></div><span class="pill-text">Global Standards. African Market Insight.</span></div>
+          <div class="feature-pill"><div class="pill-badge">&#9632;</div><div class="pill-sep"></div><span class="pill-text">Principal-Led Engagement</span></div>
+          <div class="feature-pill"><div class="pill-badge">&#9650;</div><div class="pill-sep"></div><span class="pill-text">Practical, Implementation-Focused Solutions</span></div>
+          <div class="feature-pill"><div class="pill-badge">&#9654;</div><div class="pill-sep"></div><span class="pill-text">Flexible Consulting Model</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="statement-banner" style="margin-top: 4rem;">
+      <div class="statement-inner">
+        <h2>
+          <span class="statement-line"></span>Advancing Quality.<br />
+          Enabling Compliance.<br />
+          Strengthening<br />
+          Healthcare.<span class="statement-line"></span>
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURPOSE & VALUES PAGE -->
+  <section id="purpose" class="page-view about-values-section" aria-label="Purpose and Values">
+    <div class="container">
+      <div class="about-values-grid">
+        <div class="about-left">
+          <span class="eyebrow">Purpose &amp; Values</span>
+          <h2>Mission, Vision &amp; Core Values</h2>
+          <div class="mv-card outlined">
+            <h3>Our Mission</h3>
+            <p>To strengthen quality, regulatory and product safety excellence across the life sciences sector by delivering practical, integrated expertise that enables organisations to operate compliantly and bring safe, quality-assured health products to market.</p>
+          </div>
+          <div class="mv-card">
+            <h3>Our Vision</h3>
+            <p>To become a trusted life sciences consulting partner across Africa, advancing regulatory excellence, strengthening healthcare systems and supporting access to safe and quality-assured health products.</p>
+          </div>
+        </div>
+
+        <div class="values-2x2">
+          <div class="value-tile navy"><h3>Integrity &amp;<br />Objectivity</h3><p>Providing independent, ethical and evidence-based professional advice.</p></div>
+          <div class="value-tile teal"><h3>Excellence</h3><p>Maintaining high standards of technical expertise, accuracy and professional delivery.</p></div>
+          <div class="value-tile teal"><h3>Reliability &amp;<br />Accountability</h3><p>Taking ownership of commitments, recommendations and deliverables.</p></div>
+          <div class="value-tile navy"><h3>Trust &amp;<br />Confidentiality</h3><p>Safeguarding client information, intellectual property and commercial interests.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US PAGE -->
+  <section id="contact" class="page-view contact-section" aria-label="Contact Us">
     <div class="contact-header">
       <h2>Let’s Work Together</h2>
       <div class="contact-tagline">Strengthening Compliance. Supporting Better Healthcare.</div>
@@ -1314,6 +1329,27 @@
   </div>
 
   <script>
+    const validPages = ['home', 'services', 'about', 'approach', 'purpose', 'contact'];
+
+    function showPage(pageId, e) {
+      if (e) e.preventDefault();
+      const targetPage = validPages.includes(pageId) ? pageId : 'home';
+
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.toggle('active-page', section.id === targetPage);
+      });
+
+      document.querySelectorAll('[data-page]').forEach(link => {
+        link.classList.toggle('active-link', link.getAttribute('data-page') === targetPage);
+      });
+
+      if (window.location.hash !== '#' + targetPage) {
+        history.replaceState(null, '', '#' + targetPage);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function toggleMobileMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
@@ -1337,6 +1373,11 @@
       const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + msg);
       window.location.href = 'mailto:xservesolutions@gmail.com?subject=' + subject + '&body=' + body;
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '');
+      showPage(validPages.includes(initialHash) ? initialHash : 'home');
+    });
   </script>
 
 </body>
