@@ -167,6 +167,11 @@
       padding: 0.35rem 0;
     }
 
+    .mobile-drawer a.active-link {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
     .mobile-drawer .btn-mobile-contact {
       display: block;
       width: 100%;
@@ -177,6 +182,11 @@
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.96rem;
+    }
+
+    .mobile-drawer .btn-mobile-contact.active-link {
+      background: var(--teal);
+      color: var(--white);
     }
 
     /* Home / Hero Section */
@@ -1016,7 +1026,7 @@
   <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand" data-page="home" onclick="showPage('home', event)">
+      <a href="#home" class="brand" data-page="home" onclick="navigateToPage('home', event)">
         <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M8 8L22 24L8 40H16L26 28.5L36 40H44L30 24L44 8H36L26 19.5L16 8H8Z" fill="#142f44"/>
           <path d="M27 19.5L37 8H44L31 23L27 19.5Z" fill="#19858b"/>
@@ -1031,14 +1041,14 @@
       <div class="desktop-nav">
         <nav>
           <ul>
-            <li><a href="#home" data-page="home" class="active-link" onclick="showPage('home', event)">Home</a></li>
-            <li><a href="#services" data-page="services" onclick="showPage('services', event)">Our Services</a></li>
-            <li><a href="#about" data-page="about" onclick="showPage('about', event)">About &amp; Founder</a></li>
-            <li><a href="#approach" data-page="approach" onclick="showPage('approach', event)">Our Approach</a></li>
-            <li><a href="#purpose" data-page="purpose" onclick="showPage('purpose', event)">Purpose &amp; Values</a></li>
+            <li><a href="#home" data-page="home" class="active-link" onclick="navigateToPage('home', event)">Home</a></li>
+            <li><a href="#services" data-page="services" onclick="navigateToPage('services', event)">Our Services</a></li>
+            <li><a href="#about" data-page="about" onclick="navigateToPage('about', event)">About &amp; Founder</a></li>
+            <li><a href="#approach" data-page="approach" onclick="navigateToPage('approach', event)">Our Approach</a></li>
+            <li><a href="#purpose" data-page="purpose" onclick="navigateToPage('purpose', event)">Purpose &amp; Values</a></li>
           </ul>
         </nav>
-        <a href="#contact" data-page="contact" class="btn-nav" onclick="showPage('contact', event)">Contact Us</a>
+        <a href="#contact" data-page="contact" class="btn-nav" onclick="navigateToPage('contact', event)">Contact Us</a>
       </div>
 
       <button type="button" class="hamburger-btn" aria-label="Open menu" onclick="toggleMobileMenu()">
@@ -1052,13 +1062,13 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <ul>
-        <li><a href="#home" data-page="home" onclick="showPage('home', event); closeMobileMenu();">Home</a></li>
-        <li><a href="#services" data-page="services" onclick="showPage('services', event); closeMobileMenu();">Our Services</a></li>
-        <li><a href="#about" data-page="about" onclick="showPage('about', event); closeMobileMenu();">About &amp; Founder</a></li>
-        <li><a href="#approach" data-page="approach" onclick="showPage('approach', event); closeMobileMenu();">Our Approach</a></li>
-        <li><a href="#purpose" data-page="purpose" onclick="showPage('purpose', event); closeMobileMenu();">Purpose &amp; Values</a></li>
+        <li><a href="#home" data-page="home" class="active-link" onclick="navigateToPage('home', event)">Home</a></li>
+        <li><a href="#services" data-page="services" onclick="navigateToPage('services', event)">Our Services</a></li>
+        <li><a href="#about" data-page="about" onclick="navigateToPage('about', event)">About &amp; Founder</a></li>
+        <li><a href="#approach" data-page="approach" onclick="navigateToPage('approach', event)">Our Approach</a></li>
+        <li><a href="#purpose" data-page="purpose" onclick="navigateToPage('purpose', event)">Purpose &amp; Values</a></li>
       </ul>
-      <a href="#contact" data-page="contact" class="btn-mobile-contact" onclick="showPage('contact', event); closeMobileMenu();">Contact Us</a>
+      <a href="#contact" data-page="contact" class="btn-mobile-contact" onclick="navigateToPage('contact', event)">Contact Us</a>
     </div>
   </header>
 
@@ -1071,8 +1081,8 @@
           <h1>Advancing <span>Quality. Together.</span></h1>
           <p class="hero-subtitle">Pharma &nbsp;|&nbsp; Training &nbsp;|&nbsp; Consulting</p>
           <div class="hero-actions">
-            <a href="#services" class="btn-hero" onclick="showPage('services', event)">Explore Our Services &rarr;</a>
-            <a href="#contact" class="btn-hero-secondary" onclick="showPage('contact', event)">Book a Consultation</a>
+            <a href="#services" class="btn-hero" onclick="navigateToPage('services', event)">Explore Our Services &rarr;</a>
+            <a href="#contact" class="btn-hero-secondary" onclick="navigateToPage('contact', event)">Book a Consultation</a>
           </div>
         </div>
 
@@ -1103,22 +1113,22 @@
 
     <div class="pillars-strip">
       <div class="pillars-grid">
-        <a href="#about" class="pillar-card" onclick="showPage('about', event); openFounderModal();">
+        <a href="#about" class="pillar-card" onclick="navigateToPage('about', event); openFounderModal();">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           <div class="pillar-divider"></div>
           <span class="pillar-label">Training</span>
         </a>
-        <a href="#approach" class="pillar-card" onclick="showPage('approach', event)">
+        <a href="#approach" class="pillar-card" onclick="navigateToPage('approach', event)">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <div class="pillar-divider"></div>
           <span class="pillar-label">Consulting</span>
         </a>
-        <a href="#services" class="pillar-card" onclick="showPage('services', event)">
+        <a href="#services" class="pillar-card" onclick="navigateToPage('services', event)">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
           <div class="pillar-divider"></div>
           <span class="pillar-label">Pharma Solutions</span>
         </a>
-        <a href="#contact" class="pillar-card" onclick="showPage('contact', event)">
+        <a href="#contact" class="pillar-card" onclick="navigateToPage('contact', event)">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 17a1 1 0 0 1 2 0c0 .5-.34 3-.5 4.5a.5.5 0 0 1-1 0c-.16-1.5-.5-4-.5-4.5Z"/><path d="M18 11a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3Z"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
           <div class="pillar-divider"></div>
           <span class="pillar-label">Partnerships</span>
@@ -1176,7 +1186,7 @@
           <h4>Cross-Functional / Launch Excellence</h4>
           <p><strong>Product Launch Project Management:</strong> Managing end-to-end quality and regulatory launch plans, milestone tracking, packaging readiness, and stakeholder coordination from regulatory approval to market launch.</p>
         </div>
-        <a href="#contact" class="btn-teal" onclick="showPage('contact', event)">Discuss a Project &rarr;</a>
+        <a href="#contact" class="btn-teal" onclick="navigateToPage('contact', event)">Discuss a Project &rarr;</a>
       </div>
     </div>
   </section>
@@ -1216,7 +1226,7 @@
           <span class="eyebrow">Our Approach</span>
           <h2 class="why-heading">Why <span>Xserve?</span></h2>
           <p class="why-sub">Responsive global remote consulting from South Africa paired with dedicated on-site corporate support in Cape Town and across South Africa.</p>
-          <a href="#services" class="btn-teal" onclick="showPage('services', event)">Explore Services &rarr;</a>
+          <a href="#services" class="btn-teal" onclick="navigateToPage('services', event)">Explore Services &rarr;</a>
         </div>
         <div class="pills-stack">
           <div class="feature-pill"><div class="pill-badge">&#9670;</div><div class="pill-sep"></div><span class="pill-text">Integrated Technical Expertise</span></div>
@@ -1377,6 +1387,11 @@
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToPage(pageId, e) {
+      showPage(pageId, e);
+      closeMobileMenu();
     }
 
     function toggleMobileMenu() {
