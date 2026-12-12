@@ -395,6 +395,7 @@
       border: 1px solid #edf1f4;
       text-decoration: none;
       color: var(--navy);
+      cursor: pointer;
       transition: 0.2s;
     }
 
@@ -426,7 +427,7 @@
       font-size: 0.98rem;
       color: #364552;
       margin-bottom: 2rem;
-      max-width: 440px;
+      max-width: 460px;
     }
 
     .btn-teal {
@@ -450,17 +451,17 @@
     .feature-pill {
       background: var(--sand);
       border: 1.5px solid #86b3ae;
-      border-radius: 999px;
-      padding: 0.7rem 1.75rem 0.7rem 0.85rem;
+      border-radius: 24px;
+      padding: 0.85rem 1.5rem 0.85rem 1rem;
       display: flex;
-      align-items: center;
-      gap: 1.15rem;
+      align-items: flex-start;
+      gap: 1.1rem;
       transition: 0.2s;
     }
     .feature-pill:hover { transform: translateX(6px); background: #dfd8c8; }
     .pill-badge {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--teal);
       color: var(--white);
@@ -468,10 +469,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      margin-top: 2px;
     }
-    .pill-sep { width: 1.5px; height: 26px; background: #86b3ae; }
-    .pill-text { font-size: 1.08rem; font-weight: 500; color: var(--navy); }
+    .pill-sep { width: 1.5px; align-self: stretch; background: #86b3ae; flex-shrink: 0; }
+    .pill-content { display: flex; flex-direction: column; gap: 0.2rem; }
+    .pill-text { font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+    .pill-desc { font-size: 0.9rem; color: #364552; line-height: 1.5; }
 
     /* Statement Banner */
     .statement-banner {
@@ -528,7 +532,7 @@
     .about-left p {
       font-size: 0.96rem;
       color: #364552;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       line-height: 1.7;
     }
 
@@ -537,6 +541,7 @@
       border: 1.5px solid var(--teal);
       border-radius: 16px;
       padding: 1.35rem 1.5rem;
+      margin-top: 0.5rem;
       margin-bottom: 1.75rem;
       display: flex;
       justify-content: space-between;
@@ -617,7 +622,7 @@
     }
     .value-tile p { font-size: 0.88rem; line-height: 1.55; color: #eef4f6; }
 
-    /* Founder Modal Pop-Up */
+    /* Modal Pop-Ups */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -718,7 +723,31 @@
       margin-bottom: 0.4rem;
     }
 
-    /* Services Section */
+    .modal-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    .modal-bullets li {
+      font-size: 0.9rem;
+      color: #364552;
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .modal-bullets li::before {
+      content: "•";
+      color: var(--teal);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Services Section & Accordions */
     .services-section {
       background: var(--white);
       padding: 5.5rem 2rem;
@@ -726,7 +755,7 @@
 
     .section-title-center {
       text-align: center;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto 3.5rem auto;
     }
     .section-title-center h2 { font-size: 2.5rem; color: var(--navy); margin-bottom: 0.75rem; }
@@ -736,38 +765,67 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.75rem;
+      align-items: start;
     }
 
     .service-card {
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2rem;
+      padding: 1.85rem;
     }
     .service-card h3 {
       font-family: 'Inter', sans-serif;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--navy);
       padding-bottom: 0.85rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
       border-bottom: 2px solid var(--teal);
     }
-    .service-card ul { list-style: none; }
-    .service-card li {
-      font-size: 0.9rem;
-      color: #364552;
-      margin-bottom: 0.85rem;
-      padding-left: 1.1rem;
-      position: relative;
-      line-height: 1.55;
+
+    .accordion-item {
+      border-bottom: 1px solid var(--border);
     }
-    .service-card li::before {
-      content: "•";
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .accordion-trigger:hover {
       color: var(--teal);
-      font-weight: 700;
-      position: absolute;
-      left: 0;
+    }
+    .accordion-icon {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--teal);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 0.25rem 0.9rem 0.25rem;
+      font-size: 0.89rem;
+      color: #364552;
+      line-height: 1.58;
+    }
+    .accordion-item.open .accordion-panel {
+      display: block;
     }
 
     .launch-strip {
@@ -1075,9 +1133,9 @@
       .why-section, .about-values-section, .services-section, .contact-section, .privacy-section { padding: 3.5rem 1.25rem; }
       .why-grid, .about-values-grid, .services-3col { grid-template-columns: 1fr; gap: 2.25rem; }
       .why-heading { font-size: 2.85rem; }
-      .feature-pill { padding: 0.6rem 1.25rem 0.6rem 0.65rem; gap: 0.85rem; }
-      .pill-badge { width: 38px; height: 38px; }
-      .pill-text { font-size: 0.96rem; }
+      .feature-pill { padding: 0.7rem 1.15rem 0.7rem 0.75rem; gap: 0.85rem; border-radius: 18px; }
+      .pill-badge { width: 36px; height: 36px; }
+      .pill-text { font-size: 0.98rem; }
       .statement-banner { padding: 3.25rem 1.25rem; }
       .statement-banner h2 { font-size: 1.45rem; letter-spacing: 0.1em; }
       .statement-line { display: none; }
@@ -1165,12 +1223,12 @@
           <div class="hero-visual-card">
             <span class="hero-visual-badge">South Africa &bull; Pan-African Reach</span>
             <h3>End-to-End Life Sciences Quality &amp; Regulatory Excellence</h3>
-            <p style="font-size: 0.92rem; color: #d5e5ec;">Supporting pharmaceutical, medical device, and complementary medicine organisations across the full product lifecycle.</p>
+            <p style="font-size: 0.92rem; color: #d5e5ec;">Helping pharmaceutical, medical device, and complementary medicine organisations establish compliant operations, maintain inspection readiness, and navigate market authorisations across African markets.</p>
             <ul class="hero-visual-list">
               <li><span class="hero-dot"></span>Quality Assurance (QA) &amp; Inspection Readiness</li>
-              <li><span class="hero-dot"></span>SAHPRA &amp; Regional Regulatory Submissions</li>
+              <li><span class="hero-dot"></span>Regulatory Affairs &amp; Market Authorisations</li>
               <li><span class="hero-dot"></span>Pharmacovigilance &amp; Product Safety Systems</li>
-              <li><span class="hero-dot"></span>Corporate Training &amp; Graduate Coaching</li>
+              <li><span class="hero-dot"></span>Consulting &amp; Science Graduate Coaching</li>
             </ul>
           </div>
         </div>
@@ -1184,11 +1242,11 @@
 
     <div class="pillars-strip">
       <div class="pillars-grid">
-        <a href="#about" class="pillar-card" onclick="navigateToPage('about', event); openFounderModal();">
+        <button type="button" class="pillar-card" onclick="openTrainingModal()">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           <div class="pillar-divider"></div>
           <span class="pillar-label">Training</span>
-        </a>
+        </button>
         <a href="#approach" class="pillar-card" onclick="navigateToPage('approach', event)">
           <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <div class="pillar-divider"></div>
@@ -1212,50 +1270,160 @@
   <section id="services" class="page-view services-section" aria-label="Our Services">
     <div class="container">
       <div class="section-title-center">
-        <span class="eyebrow">What We Deliver</span>
+        <span class="eyebrow">Services</span>
         <h2>End-to-End Consulting Services</h2>
-        <p>Practical Quality Assurance, Regulatory Affairs, and Pharmacovigilance support across South Africa and regional African markets.</p>
+        <p>Delivers end-to-end Quality Assurance, Regulatory Affairs and Pharmacovigilance consulting to help pharmaceutical, medical device and complementary medicine organizations establish compliant operations, maintain inspection readiness and navigate market authorizations across African markets.</p>
       </div>
       <div class="services-3col">
         <div class="service-card">
           <h3>Quality Assurance (QA) Compliance</h3>
-          <ul>
-            <li><strong>Quality Management Systems (QMS):</strong> Designing, implementing, and remediating fit-for-purpose QMS frameworks aligned with international pharmaceutical quality standards.</li>
-            <li><strong>Audits &amp; Inspection Readiness:</strong> Internal, supplier/vendor, pharmacovigilance, due diligence, and gap assessment audits across manufacturing, lab, and distribution operations, plus mock inspections and active regulatory inspection support.</li>
-            <li><strong>Quality Event, CAPA &amp; Change Control:</strong> Deviation and root cause analysis investigations, OOS/OOT reviews, product quality complaints, CAPA, and change control assessments.</li>
-            <li><strong>Quality &amp; Safety Agreements:</strong> Drafting, reviewing, and negotiating Technical Quality Agreements and Safety Data Exchange Agreements with outsourced contractors.</li>
-            <li><strong>Technology Transfer:</strong> Managing quality milestones, gap assessments, and compliance documentation during product and analytical method transfers.</li>
-            <li><strong>Product Quality Reviews &amp; Stability:</strong> Managing Annual Product Quality Reviews (APQRs) and ongoing stability program evaluations.</li>
-            <li><strong>Training &amp; Risk Management:</strong> Tailored quality compliance training and Quality Risk Management (QRM) assessments.</li>
-          </ul>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Quality Management Systems (QMS)</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Designing, implementing, and remediating fit-for-purpose QMS frameworks aligned with international pharmaceutical quality standards.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Audits &amp; Inspection Readiness</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Conducting internal, supplier/vendor, pharmacovigilance, due diligence and gap assessment audits across manufacturing, laboratory and distribution operations, as well as mock inspections and active support during regulatory authority inspections.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Quality Event, CAPA &amp; Change Control Management</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Managing deviation and root cause analysis investigations, out-of-specification (OOS) and out-of-trend reviews, product quality complaints, corrective actions and preventive actions (CAPA) and change control assessments.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Quality &amp; Safety Agreements</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Drafting, reviewing and negotiating to finalization Technical Quality Agreements and Safety Data Exchange Agreements with outsourced service contractors.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Technology Transfer</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Managing quality milestones, gap assessments and compliance documentation during product technology transfers and analytical method transfers.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Product Quality Reviews and Stability Monitoring</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Managing Annual Product Quality Reviews and on-going stability program evaluations.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Training &amp; Risk Management</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Delivering tailored quality compliance training and facilitating Quality Risk Management (QRM) assessments across operations.</div>
+          </div>
         </div>
+
         <div class="service-card">
           <h3>Regulatory Affairs Compliance</h3>
-          <ul>
-            <li><strong>Product Registrations &amp; Market Authorizations:</strong> Compiling new product registration dossiers (CTD/eCTD format) and complementary medicine applications for submission to SAHPRA and regional African regulatory authorities.</li>
-            <li><strong>Lifecycle Management &amp; Variations:</strong> Post-approval variations, license renewals, labelling updates, and ongoing dossier maintenance.</li>
-            <li><strong>Regulatory Strategy &amp; Gap Assessments:</strong> Evaluating dossier readiness, advising on regional reliance pathways, and defining market entry strategies.</li>
-            <li><strong>Authority Engagement &amp; Query Resolution:</strong> Technical regulatory liaison managing authority correspondence, screening queries, and deficiency responses.</li>
-            <li><strong>Labelling, Artwork &amp; Promotional Materials:</strong> Reviewing PILs, professional information (PI), packaging artwork, and promotional materials for compliance.</li>
-            <li><strong>Site Licensing &amp; Quality Certification:</strong> Manufacturing, wholesale, and import/export site license applications and regulatory GMP certification renewals.</li>
-            <li><strong>Medical Device &amp; IVD Registrations:</strong> Technical Files, Summary Technical Documentation, Essential Principles Checklists, and device classification assessments.</li>
-          </ul>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Product Registrations &amp; Market Authorizations</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Preparing and compiling new product registration dossiers (CTD/eCTD format) and complementary medicine applications for submission to national and regional regulatory authorities across Africa, including SAHPRA and regional African regulatory authorities.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Lifecycle Management &amp; Variations</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Managing post-approval variations, license renewals, labelling updates, and on-going dossier maintenance throughout the product lifecycle.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Regulatory Strategy &amp; Gap Assessments</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Evaluating dossier readiness, advising on regional reliance pathways, and defining market entry strategies.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Regulatory Authority Engagement &amp; Query Resolution</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Acting as the technical regulatory liaison to manage authority correspondence, screening queries, and deficiency responses.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Labelling, Artwork &amp; Promotional Materials</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Reviewing patient information leaflets (PILs), professional information (PI), packaging artwork, and promotional materials for regulatory compliance.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Site Licensing &amp; Quality Certification</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Supporting manufacturing, wholesale, and import/export site license applications and regulatory GMP certification renewals.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Medical Device and IVD Registrations</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Preparing and reviewing Technical Files, Summary Technical Documentation, Essential Principles Checklists and device classification assessments for regulatory submissions.</div>
+          </div>
         </div>
+
         <div class="service-card">
           <h3>Pharmacovigilance</h3>
-          <ul>
-            <li><strong>Pharmacovigilance Systems:</strong> Designing, implementing, and maintaining compliant pharmacovigilance and device vigilance systems.</li>
-            <li><strong>Case Processing &amp; Case Reporting:</strong> Individual Case Safety Reports (ICSRs), Adverse Drug Reactions (ADRs), medical device event reporting, literature screening, and expedited regulatory submissions.</li>
-            <li><strong>Aggregate Safety Reports &amp; Risk Management:</strong> Periodic Safety Update Reports (PSURs), Addenda to Clinical Overviews, and Risk Management Plans (RMPs).</li>
-            <li><strong>Signal Detection &amp; Benefit-Risk Evaluation:</strong> Ongoing safety signal detection, safety data evaluations, and label safety updates.</li>
-            <li><strong>PV Audits, Training &amp; Safety Agreements:</strong> Facilitating pharmacovigilance compliance training and preparing systems for regulatory inspections.</li>
-          </ul>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Pharmacovigilance Systems</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Designing, implementing and maintaining compliant pharmacovigilance and device vigilance systems.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Case Processing &amp; Case Reporting</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Managing Individual Case Safety Reports, Adverse Drug Reactions and medical device event reporting, literature screening, and expedited submissions to regulatory authorities.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Aggregate Safety Reports &amp; Risk Management</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Preparing and reviewing Periodic Safety Update Reports, Addendum to Clinical Overviews and Risk Management Plans.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>Signal detection &amp; Benefit Risk Evaluation</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Conducting ongoing safety signal detection, safety data evaluations and label safety updates.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>PV Audits, Training &amp; Safety Agreements</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">Facilitating pharmacovigilance compliance training and preparing pharmacovigilance systems for regulatory inspections.</div>
+          </div>
         </div>
       </div>
       <div class="launch-strip">
         <div>
-          <h4>Cross-Functional / Launch Excellence</h4>
-          <p><strong>Product Launch Project Management:</strong> Managing end-to-end quality and regulatory launch plans, milestone tracking, packaging readiness, and stakeholder coordination from regulatory approval to market launch.</p>
+          <h4>Cross Functional / Launch Excellence</h4>
+          <p><strong>Product Launch Project Management:</strong> Managing end-to-end quality and regulatory launch plans, milestone tracking, packaging readiness and stakeholder coordination from approval to market launch.</p>
         </div>
         <a href="#contact" class="btn-teal" onclick="navigateToPage('contact', event)">Discuss a Project &rarr;</a>
       </div>
@@ -1266,9 +1434,10 @@
   <section id="about" class="page-view about-values-section" aria-label="About and Founder">
     <div class="container">
       <div class="about-left">
-        <span class="eyebrow">About &amp; Founder</span>
+        <span class="eyebrow">Background of the Business</span>
         <h2>Your Partner in Life Sciences Excellence</h2>
-        <p>Founded in South Africa, Xserve Solutions (Pty) Ltd is a specialist life sciences consultancy focused on Quality Assurance, Regulatory Affairs and Pharmacovigilance. We support pharmaceutical, medical device and complementary medicine organisations through targeted consulting engagements and integrated cross-functional support. Our approach combines technical expertise, regulatory insight and practical implementation to help organisations navigate complex compliance requirements while strengthening operational effectiveness.</p>
+        <p>Founded in South Africa, Xserve Solutions (Pty) Ltd is a life sciences consultancy specializing in end-to-end Quality Assurance, Regulatory Affairs and Pharmacovigilance for pharmaceutical, medical device and complementary medicine organizations.</p>
+        <p>Whether engaged for a targeted project or broader cross functional support, Xserve brings practical, cross-disciplinary insight across quality systems, regulatory submissions and post market safety. Through direct principal led delivery, combining international advisory with on-site support in Cape Town, the company helps manufactures and licence holders bring safe, compliant health products to market with confidence.</p>
 
         <!-- Clickable Founder Trigger Card -->
         <div class="founder-trigger-card">
@@ -1280,7 +1449,7 @@
             />
             <div class="founder-trigger-info">
               <h3>Vuyo Mayekiso</h3>
-              <span>Founder &amp; Principal Consultant &bull; Analytical Chemist</span>
+              <span>About the Founder &amp; Principal Consultant &bull; Analytical Chemist</span>
             </div>
           </div>
           <button type="button" class="btn-teal" onclick="openFounderModal()">About the Founder &rarr;</button>
@@ -1294,17 +1463,44 @@
     <div class="container">
       <div class="why-grid">
         <div>
-          <span class="eyebrow">Our Approach</span>
-          <h2 class="why-heading">Why <span>Xserve?</span></h2>
-          <p class="why-sub">Responsive global remote consulting from South Africa paired with dedicated on-site corporate support in Cape Town and across South Africa.</p>
+          <span class="eyebrow">Business Operations &amp; Geographical Reach</span>
+          <h2 class="why-heading">Our <span>Approach</span></h2>
+          <p class="why-sub">Responsive remote consulting and advisory support internationally from South Africa, paired with dedicated on-site support locally and in Cape Town.</p>
           <a href="#services" class="btn-teal" onclick="navigateToPage('services', event)">Explore Services &rarr;</a>
         </div>
         <div class="pills-stack">
-          <div class="feature-pill"><div class="pill-badge">&#9670;</div><div class="pill-sep"></div><span class="pill-text">Integrated Technical Expertise</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9679;</div><div class="pill-sep"></div><span class="pill-text">Global Standards. African Market Insight.</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9632;</div><div class="pill-sep"></div><span class="pill-text">Principal-Led Engagement</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9650;</div><div class="pill-sep"></div><span class="pill-text">Practical, Implementation-Focused Solutions</span></div>
-          <div class="feature-pill"><div class="pill-badge">&#9654;</div><div class="pill-sep"></div><span class="pill-text">Flexible Consulting Model</span></div>
+          <div class="feature-pill">
+            <div class="pill-badge">&#9670;</div>
+            <div class="pill-sep"></div>
+            <div class="pill-content">
+              <span class="pill-text">Global Standards, Local Insights</span>
+              <span class="pill-desc">Aligns quality systems with internationally recognized pharmaceutical quality standards while navigating the unique nuances of African regulatory frameworks.</span>
+            </div>
+          </div>
+          <div class="feature-pill">
+            <div class="pill-badge">&#9679;</div>
+            <div class="pill-sep"></div>
+            <div class="pill-content">
+              <span class="pill-text">Practical, Inspection Ready Compliance</span>
+              <span class="pill-desc">Delivers clear, fit-for purpose quality and regulatory solutions that integrate seamlessly into daily operations.</span>
+            </div>
+          </div>
+          <div class="feature-pill">
+            <div class="pill-badge">&#9632;</div>
+            <div class="pill-sep"></div>
+            <div class="pill-content">
+              <span class="pill-text">Direct Principal Accountability</span>
+              <span class="pill-desc">Ensures every engagement is led directly by the principal consultant, providing clients with dedicated expertise and consistent oversight.</span>
+            </div>
+          </div>
+          <div class="feature-pill">
+            <div class="pill-badge">&#9654;</div>
+            <div class="pill-sep"></div>
+            <div class="pill-content">
+              <span class="pill-text">Agile Delivery</span>
+              <span class="pill-desc">Adapts to client operational needs through responsive global remote support from South Africa, with in-person support locally.</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1325,23 +1521,23 @@
     <div class="container">
       <div class="about-values-grid">
         <div class="about-left">
-          <span class="eyebrow">Purpose &amp; Values</span>
-          <h2>Mission, Vision &amp; Core Values</h2>
+          <span class="eyebrow">Our Purpose</span>
+          <h2>Mission, Vision &amp; Values</h2>
           <div class="mv-card outlined">
-            <h3>Our Mission</h3>
-            <p>To strengthen quality, regulatory and product safety excellence across the life sciences sector by delivering practical, integrated expertise that enables organisations to operate compliantly and bring safe, quality-assured health products to market.</p>
+            <h3>Mission Statement</h3>
+            <p>Xserve Solutions (Pty) Ltd partners with pharmaceutical, medical device and complementary medicine organizations to build inspection ready quality systems and navigate regulatory and safety pathways across Africa, delivering practical, dedicated QA, regulatory and pharmacovigilance expertise and support that brings safe, compliant products to market faster.</p>
           </div>
           <div class="mv-card">
-            <h3>Our Vision</h3>
-            <p>To become a trusted life sciences consulting partner across Africa, advancing regulatory excellence, strengthening healthcare systems and supporting access to safe and quality-assured health products.</p>
+            <h3>Vision Statement</h3>
+            <p>To be a trusted partner in strengthening quality, regulatory and safety excellence across Africa, helping life science companies meet international standards and expand access to safe medicines and health products.</p>
           </div>
         </div>
 
         <div class="values-2x2">
-          <div class="value-tile navy"><h3>Integrity &amp;<br />Objectivity</h3><p>Providing independent, ethical and evidence-based professional advice.</p></div>
-          <div class="value-tile teal"><h3>Excellence</h3><p>Maintaining high standards of technical expertise, accuracy and professional delivery.</p></div>
-          <div class="value-tile teal"><h3>Reliability &amp;<br />Accountability</h3><p>Taking ownership of commitments, recommendations and deliverables.</p></div>
-          <div class="value-tile navy"><h3>Trust &amp;<br />Confidentiality</h3><p>Safeguarding client information, intellectual property and commercial interests.</p></div>
+          <div class="value-tile navy"><h3>Integrity &amp;<br />Objectivity</h3><p>Providing honest, independent, and evidence-based technical advice without compromise.</p></div>
+          <div class="value-tile teal"><h3>Reliability and<br />Accountability</h3><p>Delivering accurate, thorough work on time and standing behind every recommendation.</p></div>
+          <div class="value-tile teal"><h3>Confidentiality &amp;<br />Trust</h3><p>Protecting client intellectual property, data and commercial interests with strict discretion.</p></div>
+          <div class="value-tile navy"><h3>Compliance &amp;<br />Quality Focus</h3><p>Helping life sciences organisations bring safe, compliant health products to market with confidence.</p></div>
         </div>
       </div>
     </div>
@@ -1350,31 +1546,31 @@
   <!-- CONTACT US PAGE -->
   <section id="contact" class="page-view contact-section" aria-label="Contact Us">
     <div class="contact-header">
-      <h2>Let’s Work Together</h2>
-      <div class="contact-tagline">Strengthening Compliance. Supporting Better Healthcare.</div>
-      <p>Whether your organisation requires regulatory support, quality system development, pharmacovigilance expertise or cross-functional project assistance, Xserve Solutions is ready to support your objectives. Let’s discuss how our expertise can support your organisation.</p>
+      <h2>Business Contact &amp; Identity</h2>
+      <div class="contact-tagline">Advancing Quality. Enabling Compliance. Strengthening Healthcare.</div>
+      <p>Whether your organisation requires regulatory support, quality system development, pharmacovigilance expertise or cross-functional project assistance, Xserve Solutions is ready to support your objectives.</p>
     </div>
 
     <div class="contact-stack">
       <div class="contact-info-box">
-        <h3>Contact Xserve Solutions</h3>
+        <h3>Contact Xserve Solutions (Pty) Ltd</h3>
         <ul class="contact-detail-list">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Email: <a id="directEmailLink" href="mailto:xservesolutions@gmail.com">xservesolutions@gmail.com</a></span>
+            <span>Email address: <a id="directEmailLink" href="mailto:xservesolutions@gmail.com">xservesolutions@gmail.com</a></span>
             <button type="button" class="copy-email-btn" onclick="copyEmailAddress(this)">Copy Email</button>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Telephone: <a href="tel:+27722152128">072 215 2128</a> / <a href="tel:+27828585980">082 858 5980</a></span>
+            <span>Cell number: <a href="tel:+27722152128">072 215 2128</a> / <a href="tel:+27828585980">082 858 5980</a></span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Location: Cape Town, South Africa</span>
+            <span>Location: South Africa (On-site support in Cape Town &amp; locally)</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            <span>Geographical reach: Remote consulting and advisory support internationally, with on-site services in South Africa.</span>
+            <span>Geographical reach: Remote consulting and advisory support internationally from South Africa, with in-person support locally.</span>
           </li>
         </ul>
       </div>
@@ -1439,6 +1635,35 @@
     </div>
   </footer>
 
+  <!-- Training Pop-Up Modal -->
+  <div id="trainingModal" class="modal-overlay" onclick="if(event.target === this) closeTrainingModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Close" onclick="closeTrainingModal()">&times;</button>
+      <span class="eyebrow">Training &amp; Capability Building</span>
+      <h2>Training &amp; Career Coaching</h2>
+      <span class="modal-role">Compliance Training for Life Sciences Teams &bull; Guidance for Science Graduates</span>
+      <p style="margin-top: 1rem;">Xserve Solutions delivers practical training and career coaching grounded in real-world life sciences experience across quality assurance, regulatory affairs, pharmacovigilance, and clinical operations.</p>
+
+      <div class="modal-coaching" style="margin-top: 1rem;">
+        <h4>Corporate &amp; Technical Compliance Training</h4>
+        <ul class="modal-bullets">
+          <li><strong>Quality Assurance &amp; Inspection Readiness:</strong> Practical training on QMS principles, deviations, CAPA, change control, and preparing teams for regulatory and client audits.</li>
+          <li><strong>Regulatory &amp; Pharmacovigilance Awareness:</strong> Focused sessions helping cross-functional teams understand product lifecycle compliance, documentation discipline, and post-market safety responsibilities.</li>
+          <li><strong>Tailored Team Workshops:</strong> Sessions adapted to your organisation's products, workflows, and operational gaps rather than generic theory.</li>
+        </ul>
+      </div>
+
+      <div class="modal-coaching">
+        <h4>Career Coaching Wing for Science Graduates</h4>
+        <p style="margin-bottom: 0; font-size: 0.9rem;">Helping Science graduates who are unsure of their next step transition into and advance their careers in the pharmaceutical, medical device, and broader life sciences industry—strengthening the healthcare workforce of tomorrow.</p>
+      </div>
+
+      <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+        <a href="#contact" class="btn-teal" onclick="closeTrainingModal(); navigateToPage('contact', event);">Enquire About Training &rarr;</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Founder Profile Pop-Up Modal -->
   <div id="founderModal" class="modal-overlay" onclick="if(event.target === this) closeFounderModal()">
     <div class="modal-box">
@@ -1450,17 +1675,16 @@
           class="modal-portrait"
         />
         <div>
-          <span class="eyebrow">Founder &amp; Principal Consultant</span>
+          <span class="eyebrow">About the Founder &amp; Principal Consultant</span>
           <h2>Vuyo Mayekiso</h2>
           <span class="modal-role">Analytical Chemist &bull; 20 Years' Life Sciences Experience</span>
         </div>
       </div>
-      <p>Vuyo Mayekiso is a trained Analytical Chemist with 20 years’ experience across Quality Control Laboratories, Quality Assurance, Regulatory Affairs, Pharmacovigilance, and Clinical Trial Payments and Operations. Stepping deliberately across every stage of the product lifecycle reflects resilience, adaptability, systems thinking, and a lifelong commitment to learning.</p>
-      <p>Beyond technical execution, Vuyo is passionate about knowledge sharing and helping others navigate complex ideas with clarity. Recognizing persistent gaps in this space inspired the establishment of an independent consulting and coaching practice.</p>
-      <p>Through the <strong>consulting division</strong>, Vuyo closes the execution gap for pharmaceutical, medical device, and complementary medicine organizations seeking senior technical and regulatory expertise—combining global remote consulting from South Africa with in-person on-site support in Cape Town.</p>
+      <p>Vuyo Mayekiso is a trained Analytical Chemist with 20 years’ experience across Quality Control Laboratories, Quality Assurance, Regulatory Affairs, Pharmacovigilance, and Clinical Trial Payments and Operations. Stepping deliberately across every stage of the product life cycle reflects resilience, adaptability, systems thinking and a life-long commitment to learning. Throughout this career journey, the focus has always been to improve the quality of life. Beyond technical execution, Vuyo is passionate about knowledge sharing and helping others navigate complex ideas with clarity.</p>
+      <p>Recognizing persistent gaps in this space, inspired the decision to establish an independent consulting and coaching practice. Through the consulting division, Vuyo closes the execution gap for pharmaceutical, medical device and complementary medicine organizations seeking senior technical and regulatory expertise.</p>
       <div class="modal-coaching">
-        <h4>Career Coaching Wing for Science Graduates</h4>
-        <p style="margin-bottom: 0; font-size: 0.9rem;">Through the career coaching wing, Vuyo helps Science graduates who are unsure of their next step transition into and advance their careers in the pharmaceutical and life sciences industry, strengthening the healthcare workforce of tomorrow.</p>
+        <h4>Career Coaching Wing</h4>
+        <p style="margin-bottom: 0; font-size: 0.9rem;">Through the career coaching wing, Vuyo helps Science graduates who are unsure of their next step transition or find ways to advance their careers in the industry, strengthening the healthcare workforce of tomorrow.</p>
       </div>
     </div>
   </div>
@@ -1493,11 +1717,28 @@
       closeMobileMenu();
     }
 
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = item.classList.toggle('open');
+      if (icon) {
+        icon.textContent = isOpen ? '−' : '+';
+      }
+    }
+
     function toggleMobileMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
     function closeMobileMenu() {
       document.getElementById('mobileDrawer').classList.remove('open');
+    }
+    function openTrainingModal() {
+      document.getElementById('trainingModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeTrainingModal() {
+      document.getElementById('trainingModal').classList.remove('open');
+      document.body.style.overflow = '';
     }
     function openFounderModal() {
       document.getElementById('founderModal').classList.add('open');
